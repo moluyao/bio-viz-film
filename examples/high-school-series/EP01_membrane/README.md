@@ -1,11 +1,13 @@
-# 案例：细胞膜的结构和功能（高中生物 3D 系列 EP01）
+# EP01 · 必修1 第3章第1节《细胞膜的结构和功能》
+
+[← 系列总览](../README.md)
 
 <p><img src="media/cover_3x4.jpg" width="32%"> <img src="media/cover_4x3.jpg" width="56%"></p>
 
 - **课本章节**：人教版（2019）生物学 必修1 第3章第1节
 - **规格**：竖版 9:16，60fps，约 59 秒，原创配乐
 - **视频**：仓库里放的是 720p 预览版 [`membrane_ep01_720p.mp4`](media/membrane_ep01_720p.mp4)
-- **事实表**：[`事实表_细胞膜.md`](事实表_细胞膜.md)，每个画面背后的说法都有出处
+- **事实表**：[`事实表.md`](事实表.md)，每个画面背后的说法都有出处
 - **制作时间**：2026-12-10，从选题到出片约 3 小时
 
 全片 10 步：
@@ -62,7 +64,7 @@
    - Claude Code（建议 Opus 级模型）
    - Node.js：在 `template/tools/` 里运行 `npm install`
    - 本机 Chrome
-   - Python 3（numpy、Pillow）
+   - Python 3（numpy、scipy、Pillow）
    - ffmpeg
    - 能联网下载 PDB 结构
 3. 对它说上面那三句话，或者直接说：
@@ -70,5 +72,11 @@
    > 用 bio-viz-film 做人教版必修1 3.1《细胞膜的结构和功能》，竖版 9:16，快速路线，约 1 分钟，带配乐和 4:3 / 3:4 封面。
 
 注意：
-- 这一期的场景文件 `scene-membrane.js`、竖版课本版式 `layouts/lesson.js` 和故事脚本是做片时新写的，**还没有放进本仓库的 `template/`**。所以别人照着做，AI 会按 skill 的方法重新写一份，画面和这一期不会完全相同。
 - 只给一个没装 skill 的 AI 这三句话，质量和用时都没法保证。三句话能出片，靠的是 skill 本身。
+- 想要**和这一期一模一样**：这一期的场景、版式和剧本已经放在 [`../source/`](../source/) 里，不用 AI，直接渲染：
+
+```
+node tools/record.mjs site2 out/membrane.mp4 --size 1080x1920 --dpr 2 --scale 1080x1920 --fps 60 --query story=membrane-zh
+```
+
+在 `examples/high-school-series/source/` 下运行，环境准备见[系列总览](../README.md)。

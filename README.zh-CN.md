@@ -22,11 +22,11 @@
 | `dashboard` | 追踪仪表盘：实时显示标记分子在各区室的个数。数字来自模型本身，画面上注明不是实验值 |
 | 自定义 | 在 `layouts/` 里新写一个版式文件，按主题或按要求设计 |
 
-## 新案例：高中生物 3D 系列 EP01《细胞膜的结构和功能》
+## 新：高中生物 3D 系列（人教版必修1，已做 9 期）
 
-<p><img src="examples/membrane/media/cover_3x4.jpg" width="24%"></p>
+<p><img src="examples/high-school-series/EP01_membrane/media/cover_3x4.jpg" width="15%"> <img src="examples/high-school-series/EP02_organelles/media/cover_3x4.jpg" width="15%"> <img src="examples/high-school-series/EP04_passive-transport/media/cover_3x4.jpg" width="15%"> <img src="examples/high-school-series/EP08_respiration/media/cover_3x4.jpg" width="15%"> <img src="examples/high-school-series/EP09_photosynthesis/media/cover_3x4.jpg" width="15%"></p>
 
-人教版必修1 3.1，竖版 9:16，约 59 秒，只用三句话就做出来。三句话原文、用到的工具、别人能不能复现，都写在 [`examples/membrane/`](examples/membrane/) 里。
+从细胞膜一路做到光合作用，每期都是竖版 9:16、40–65 秒的 3D 讲解片。每期都附上：提示词原话（大多只有一句"继续做下一期"）、用到的工具和 PDB 结构、事实表、审查记录、720p 预览。全部源码也在，拿到就能原样重新渲染。→ [`examples/high-school-series/`](examples/high-school-series/)
 
 ## v4：真实蛋白结构 + 两条出片路线（新）
 

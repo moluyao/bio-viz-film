@@ -19,11 +19,11 @@ Pick a layout per video (`?layout=`):
 | `dashboard` | live tracking panel: how many labeled molecules sit in each compartment, counted from the model itself (and labeled as such) |
 | your own | drop a `layouts/<name>.js` (meta / css / html / mount / update) and design it for the topic |
 
-## New case: cell membrane structure (high-school 3D series, EP01)
+## New: high-school 3D biology series (9 episodes)
 
-<p><img src="examples/membrane/media/cover_3x4.jpg" width="24%"></p>
+<p><img src="examples/high-school-series/EP01_membrane/media/cover_3x4.jpg" width="15%"> <img src="examples/high-school-series/EP02_organelles/media/cover_3x4.jpg" width="15%"> <img src="examples/high-school-series/EP04_passive-transport/media/cover_3x4.jpg" width="15%"> <img src="examples/high-school-series/EP08_respiration/media/cover_3x4.jpg" width="15%"> <img src="examples/high-school-series/EP09_photosynthesis/media/cover_3x4.jpg" width="15%"></p>
 
-Chinese high-school textbook (PEP Biology 1, §3.1), vertical 9:16, ~59 s, made from three short prompts. The prompts, tools used and how to reproduce it: [`examples/membrane/`](examples/membrane/) (Chinese).
+Chinese high-school textbook (PEP Biology 1), from the cell membrane to photosynthesis. Vertical 9:16, 40–65 s each. Every episode comes with the prompts actually used (mostly one line: "next episode"), tools and PDB structures, fact sheet, review notes, a 720p preview, and the full source to re-render it exactly: [`examples/high-school-series/`](examples/high-school-series/) (Chinese).
 
 ## v4: real protein structures, two render routes (new)
 

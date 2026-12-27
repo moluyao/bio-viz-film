@@ -1,0 +1,1 @@
+import {STORY as S} from './story-photo-zh.js';export const STORY={...S,scene:'photo-fast'}

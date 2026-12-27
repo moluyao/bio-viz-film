@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>BioScope</title>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/jsm/" } }</script>
+<style>
+  @font-face { font-family: Serif; src: local("Noto Serif SC"), local("NotoSerifSC-VF"), local("Source Han Serif SC"), local("SimSun"); }
+  :root { --tr:#ffe27a; --u:1px; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { width:100%; height:100%; overflow:hidden; background:#070b16; color:#fff; font-family:"Noto Sans SC","Microsoft YaHei UI",sans-serif; }
+  canvas { position:fixed; inset:0; width:100%; height:100%; display:block; }
+  #ov { position:fixed; inset:0; pointer-events:none; }
+  body.clean #ov { display:none; }
+  .serif { font-family:"Noto Serif SC","Source Han Serif SC",Serif,serif; }
+</style>
+</head>
+<body>
+<div id="ov"></div>
+<script type="module" src="./engine.js"></script>
+</body>
+</html>

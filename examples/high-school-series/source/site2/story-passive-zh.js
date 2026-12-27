@@ -1,0 +1,47 @@
+// EP04 · 被动运输（人教版 生物学 必修1 第4章第1节）— vertical 9:16, Chinese, lesson layout. v2 (redo to the EP01/02 standard).
+// Scene: membrane (1 unit = 1 nm) + cells.js set pieces: 渗透装置 (cm) → 玻璃纸分子尺度 (nm) → 红细胞 (µm) → 洋葱表皮 (100 µm) → 膜蛋白 (nm).
+const C = (a, t, s, b) => ({ a, t, s, b });
+const D = (d) => [0.12 * d, 0.36 * d, 0.925 * d];
+const F = (d) => [0.05 * d, 0.1 * d, 0.994 * d];
+export const STORY = {
+  id: 'passive-zh', scene: 'membrane', layout: 'lesson', look: 'vivid', palette: 'textbook', fogRel: 0.22, portraitZoom: 1, nmPerUnit: 1, ao: { r: 0.012, i: 2.2 }, camUp: [0, 1, 0],
+  opts: { transport: true, cells: true },
+  series: '人教版 · 生物学 必修1', chapter: '第4章 第1节', title: '被动运输', sub: '3D 示意 · 尺寸按实测比例',
+  footnote: '示意动画 · 膜蛋白为 PDB 实测结构 · 细胞各层厚度经夸张 · 分子运动经放大与时间压缩 · 伪彩',
+  sources: '',
+  cut: { from: 1.1, to: 1.1, t0: 0, t1: 1 }, beadCutOffset: 1.1, slab: () => -2e9,
+  move: 2.0,
+  T: { lipid: [-99, -98], flow: [-99, -98], mix: [-99, -98], bind: [-99, -98, -97],
+    app: [0.2, 5.6], semi: [7.2, 12.6], rbc: [13.6, 19.4], plas: [21.0, 25.6, 30.2, 33.8],
+    water: [34.5, 40.5], free: [40.5, 46.5], carrier: [46.5, 53], channel: [53, 59], recap: [59, 65] },
+  pointsTitle: '被动运输：顺浓度梯度，不耗细胞代谢能量', funcsTitle: '物质跨膜运输的方式', kpCols: 2,
+  points: ['水进出细胞（两种方式都有）', '自由扩散 · 直接穿过磷脂', '协助扩散 · 载体蛋白', '协助扩散 · 通道蛋白'],
+  funcs: ['被动运输', '主动运输（下一期）', '胞吞、胞吐（下一期）'],
+  charts: { 9: { kind: 'rate', hold: 3.4 } },
+  timer: { steps: [3, 4], fn: (t) => (t < 29.4 ? ['外界蔗糖溶液', '0.3', 'g/mL'] : ['外界溶液', '清水', '']) },
+  legend: { aqp: '水通道蛋白', O: '水分子', glut: '载体蛋白（葡萄糖转运蛋白）', glucose: '葡萄糖', kch: '通道蛋白（K⁺ 通道）', kion: 'K⁺', small: 'O₂、CO₂、甘油、乙醇等', head: '磷脂（头部亲水）', tail: '脂肪酸尾（疏水）',
+    dh: '起始液面（与烧杯液面相平）', waterL: '清水', sucSol: '蔗糖溶液', cello: '玻璃纸（半透膜）', cellu: '玻璃纸纤维（纤维素）', wmol: '水分子', wX: '正在穿过的水分子', sucC: '蔗糖分子', rbc: '红细胞', wIn: '水流方向（示意）',
+    wall: '细胞壁', pm: '细胞膜', cyto: '细胞质', tono: '液泡膜', nuc: '细胞核', vac: '细胞液（液泡）', extSol: '外界溶液', mprot: '其他膜蛋白', chol: '胆固醇', glycan: '糖链（糖被，示意）' },
+  steps: [
+    { dur: 6.5, move: 0.01, tA: 'app', offA: D(3.1e8), tB: 'appLo', offB: D(2.8e8), focus: 'app', chip: '渗透', title: '渗透装置：液面为什么会上升？', text: ['漏斗口封上玻璃纸，倒入蔗糖溶液，浸在清水中。', '一段时间后，漏斗管内的液面上升了。'],
+      call: C('appStem', '漏斗管内液面', '上升 Δh', ['水进入了漏斗']), kp: [0], fn: [0], legend: ['waterL', 'sucSol', 'cello', 'dh'] },
+    { dur: 6.5, move: 0.01, tA: 'sem', offA: F(31), tB: 'semLo', offB: F(28), focus: 'sem', chip: '半透膜', title: '玻璃纸是一种半透膜', text: ['水分子能透过，蔗糖分子不能；单位时间内由清水进入蔗糖溶液的水分子多于反向的，液面上升。', '水分子透过半透膜的扩散叫渗透作用，条件：半透膜、膜两侧浓度差。'],
+      call: C('semSuc', '蔗糖分子', 'C₁₂H₂₂O₁₁', ['透不过玻璃纸']), sides: ['semUp', 'semDn'], sideText: ['蔗糖溶液', '清水'], kp: [0], fn: [0], legend: ['wmol', 'wX', 'sucC', 'cellu'] },
+    { dur: 7, move: 0.01, tA: 'rbcLo', offA: F(1.5e5), tB: 'rbcLo', offB: F(1.45e5), focus: 'rbc', chip: '动物细胞', title: '红细胞的吸水和失水', text: ['细胞膜相当于半透膜。外界浓度低于细胞质，细胞吸水膨胀，甚至涨破；', '浓度相同，形态不变；外界浓度高，细胞失水皱缩。'],
+      call: null, sides: ['rbcL0', 'rbcL1', 'rbcL2'], sideText: ['外界浓度低 · 吸水膨胀', '浓度相等 · 形态不变', '外界浓度高 · 失水皱缩'], kp: [0], fn: [0], legend: ['rbc', 'wIn'] },
+    { dur: 7, move: 0.01, tA: 'onion', offA: D(1.7e6), tB: 'onionLo', offB: D(1.4e6), focus: 'onion', chip: '植物细胞', title: '洋葱鳞片叶外表皮细胞：质壁分离', text: ['放入 0.3 g/mL 蔗糖溶液，细胞液中的水透过原生质层进入外界溶液；', '原生质层与细胞壁逐渐分离，液泡变小、颜色变深。'],
+      call: C('onGap', '外界溶液', '进入细胞壁与原生质层之间', ['细胞壁是全透性的']), kp: [0], fn: [0], legend: ['wall', 'extSol', 'pm', 'vac', 'nuc'] },
+    { dur: 7.5, tA: 'onEdgeLo', offA: D(4.2e5), tB: 'onEdgeLo', offB: D(3.4e5), focus: 'onEdge', chip: '原生质层', title: '原生质层相当于一层半透膜', text: ['细胞膜和液泡膜以及两层膜之间的细胞质，称为原生质层。', '换成清水后，细胞吸水，发生质壁分离复原。'],
+      call: C('onEdgeF', '原生质层', '细胞膜 + 细胞质 + 液泡膜', ['伸缩性比细胞壁大']), kp: [0], fn: [0], legend: ['wall', 'extSol', 'pm', 'cyto', 'tono'] },
+    { dur: 6, move: 0.01, tA: 'aqp', offA: D(44), tB: 'aqp', offB: D(34), focus: 'aqp', chip: '水', title: '水分子怎样穿过细胞膜？', text: ['水分子更多借助细胞膜上的水通道蛋白以协助扩散方式进出细胞，', '也有一部分以自由扩散方式直接穿过磷脂双分子层。'],
+      call: C('aqp', '水通道蛋白', 'AQP1 · PDB 1J4N', ['水分子排队通过']), kp: [0], fn: [0], legend: ['aqp', 'O', 'head', 'tail'] },
+    { dur: 6, tA: 'freeLo', offA: F(68), tB: 'freeLo', offB: F(58), focus: 'free', chip: '自由扩散', title: '自由扩散', text: ['物质通过简单的扩散作用进出细胞，叫作自由扩散，', '如 O₂、CO₂、甘油、乙醇、苯，直接穿过磷脂双分子层。'],
+      call: C('freeMol', '小分子', '红色示意', ['外多内少 · 顺浓度梯度']), sides: ['freeOut', 'freeIn'], kp: [1], fn: [0], legend: ['small', 'head', 'tail', 'glycan'] },
+    { dur: 6.5, tA: 'glut', offA: D(42), tB: 'glut', offB: D(34), focus: 'glut', chip: '载体', title: '协助扩散：载体蛋白', text: ['借助膜上的转运蛋白进出细胞的扩散叫协助扩散；转运蛋白分为载体蛋白和通道蛋白。', '载体蛋白只容许与自身结合部位相适应的分子或离子通过，每次转运都会发生自身构象的改变。'],
+      call: C('glut', '葡萄糖转运蛋白', 'GLUT1 · PDB 4PYP', ['葡萄糖进入红细胞 · 外开 → 结合 → 内开']), kp: [2], fn: [0], legend: ['glut', 'glucose'] },
+    { dur: 6, tA: 'kchLo', offA: D(40), tB: 'kchLo', offB: D(33), focus: 'kch', chip: '通道', title: '协助扩散：通道蛋白', text: ['通道蛋白只容许与自身通道的直径和形状相适配、大小和电荷相适宜的分子或离子通过，', '分子或离子通过通道蛋白时，不需要与通道蛋白结合。'],
+      call: C('kch', 'K⁺ 通道', 'KcsA · PDB 1BL8', ['K⁺ 排队通过 · 不结合']), sides: ['kchOut', 'kchIn'], sideText: ['细胞外 · K⁺ 少', '细胞内 · K⁺ 多'], kp: [3], fn: [0], legend: ['kch', 'kion'] },
+    { dur: 6, tA: 'passWide', offA: F(150), tB: 'passWide', offB: F(175), focus: 'passWide', chip: '回顾', title: '被动运输', text: ['物质以扩散方式进出细胞，不需要消耗细胞内化学反应所释放的能量，', '这种物质跨膜运输方式称为被动运输，包括自由扩散和协助扩散。'],
+      call: null, kp: [0, 1, 2, 3], fn: [0], legend: ['aqp', 'glut', 'kch', 'small', 'glycan'] },
+  ],
+};
