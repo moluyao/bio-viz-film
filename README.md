@@ -19,6 +19,12 @@ Pick a layout per video (`?layout=`):
 | `dashboard` | live tracking panel: how many labeled molecules sit in each compartment, counted from the model itself (and labeled as such) |
 | your own | drop a `layouts/<name>.js` (meta / css / html / mount / update) and design it for the topic |
 
+## New case: cell membrane structure (high-school 3D series, EP01)
+
+<p><img src="examples/membrane/media/cover_3x4.jpg" width="24%"></p>
+
+Chinese high-school textbook (PEP Biology 1, §3.1), vertical 9:16, ~59 s, made from three short prompts. The prompts, tools used and how to reproduce it: [`examples/membrane/`](examples/membrane/) (Chinese).
+
 ## v4: real protein structures, two render routes (new)
 
 <p><img src="examples/thylakoid/media/cover_h.jpg" width="62%"> <img src="examples/thylakoid/media/cover_v.jpg" width="30%"></p>

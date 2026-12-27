@@ -22,6 +22,12 @@
 | `dashboard` | 追踪仪表盘：实时显示标记分子在各区室的个数。数字来自模型本身，画面上注明不是实验值 |
 | 自定义 | 在 `layouts/` 里新写一个版式文件，按主题或按要求设计 |
 
+## 新案例：高中生物 3D 系列 EP01《细胞膜的结构和功能》
+
+<p><img src="examples/membrane/media/cover_3x4.jpg" width="24%"></p>
+
+人教版必修1 3.1，竖版 9:16，约 59 秒，只用三句话就做出来。三句话原文、用到的工具、别人能不能复现，都写在 [`examples/membrane/`](examples/membrane/) 里。
+
 ## v4：真实蛋白结构 + 两条出片路线（新）
 
 <p><img src="examples/thylakoid/media/cover_h.jpg" width="62%"> <img src="examples/thylakoid/media/cover_v.jpg" width="30%"></p>
